@@ -43,9 +43,6 @@ const RISK_CONFIG = {
   High:   { color: 'text-red-600 dark:text-red-400',        bar: 'bg-red-500',     label: 'bg-red-50 dark:bg-red-900/20 border-red-200 dark:border-red-800' },
 }
 
-// Tones that should show EscalationAI cross-promo
-const ESCALATION_TONES = ['passive aggressive', 'angry customer', 'threatening', 'manipulative', 'defensive', 'gaslighting', 'urgent']
-
 // ── Small reusable components ────────────────────────────────────────────────
 
 function CopyBtn({ text, className = '' }) {
@@ -75,25 +72,6 @@ function LoadingDots() {
       </div>
       <p className="text-sm text-slate-400 dark:text-slate-500 animate-pulse">Decoding subtext and hidden signals…</p>
     </div>
-  )
-}
-
-function CrossPromo({ tone }) {
-  if (!tone) return null
-  const showIt = ESCALATION_TONES.some(t => tone.toLowerCase().includes(t))
-  if (!showIt) return null
-  return (
-    <a href="https://escalationai.vijit.in" target="_blank" rel="noopener noreferrer"
-      className="flex items-start gap-3 p-4 rounded-2xl border border-orange-200 dark:border-orange-900/50 bg-orange-50/60 dark:bg-orange-900/10 hover:border-orange-400 dark:hover:border-orange-700 transition-colors group">
-      <span className="text-lg mt-0.5">⚡</span>
-      <div>
-        <p className="text-xs font-semibold text-orange-800 dark:text-orange-300">Managing a support team?</p>
-        <p className="text-xs text-orange-700/80 dark:text-orange-400/80 mt-0.5">
-          EscalationAI detects messages like this automatically inside Zendesk — before they blow up. ISO 42001 aligned: every AI decision is logged and explainable.{' '}
-          <span className="underline group-hover:text-orange-800 dark:group-hover:text-orange-300">Try free →</span>
-        </p>
-      </div>
-    </a>
   )
 }
 
@@ -373,32 +351,6 @@ export default function App() {
           ))}
         </div>
 
-        {/* ── Vijit Labs products strip ── */}
-        <div className="mb-5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200 dark:border-slate-700/60">
-          <p className="text-xs text-slate-400 dark:text-slate-500 mb-3 font-semibold uppercase tracking-wider">More AI tools by Vijit Labs</p>
-          <div className="grid grid-cols-3 gap-2">
-            <a href="https://escalationai.vijit.in" target="_blank" rel="noopener noreferrer"
-              className="flex flex-col gap-1 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-orange-300 dark:hover:border-orange-700 hover:bg-orange-50 dark:hover:bg-orange-900/10 transition-all group">
-              <span className="text-base">⚡</span>
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-orange-700 dark:group-hover:text-orange-400 leading-tight">EscalationAI</span>
-              <span className="text-[10px] text-slate-400 leading-tight">Zendesk risk scoring</span>
-              <span className="text-[9px] font-bold text-blue-600 dark:text-blue-400 leading-tight">⚖️ ISO 42001</span>
-            </a>
-            <a href="https://calllens.vijit.in" target="_blank" rel="noopener noreferrer"
-              className="flex flex-col gap-1 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-emerald-300 dark:hover:border-emerald-700 hover:bg-emerald-50 dark:hover:bg-emerald-900/10 transition-all group">
-              <span className="text-base">🎙️</span>
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-emerald-700 dark:group-hover:text-emerald-400 leading-tight">CallLensAI</span>
-              <span className="text-[10px] text-slate-400 leading-tight">Call analysis & coaching</span>
-            </a>
-            <a href="https://sspro.vijit.in" target="_blank" rel="noopener noreferrer"
-              className="flex flex-col gap-1 p-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-blue-300 dark:hover:border-blue-700 hover:bg-blue-50 dark:hover:bg-blue-900/10 transition-all group">
-              <img src="/sspro-logo.png" alt="SalesScraper Pro" className="w-6 h-6 object-contain" />
-              <span className="text-xs font-bold text-slate-700 dark:text-slate-300 group-hover:text-blue-700 dark:group-hover:text-blue-400 leading-tight">SalesScraper Pro</span>
-              <span className="text-[10px] text-slate-400 leading-tight">LinkedIn lead extraction</span>
-            </a>
-          </div>
-        </div>
-
         {/* ── Analyze button ── */}
         <button
           onClick={analyze}
@@ -522,9 +474,6 @@ export default function App() {
               </div>
             )}
 
-            {/* Context-aware cross-promo */}
-            <CrossPromo tone={result.tone} />
-
             {/* Share + disclaimer */}
             <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pt-2">
               <button onClick={shareResult}
@@ -555,13 +504,6 @@ export default function App() {
             <span className="text-sm font-semibold text-slate-600 dark:text-slate-400">Vijit Labs</span>
           </a>
           <p className="text-xs text-slate-400 dark:text-slate-500">AI tools for support &amp; sales teams</p>
-          <div className="flex items-center justify-center gap-4 text-xs text-slate-400 dark:text-slate-500">
-            <a href="https://escalationai.vijit.in" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">EscalationAI</a>
-            <span>·</span>
-            <a href="https://calllens.vijit.in" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">CallLensAI</a>
-            <span>·</span>
-            <a href="https://sspro.vijit.in" target="_blank" rel="noopener noreferrer" className="hover:text-indigo-500 dark:hover:text-indigo-400 transition-colors">SalesScraper Pro</a>
-          </div>
         </div>
       </footer>
 
